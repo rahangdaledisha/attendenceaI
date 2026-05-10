@@ -2,7 +2,7 @@ import { useState, useRef, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import Webcam from 'react-webcam';
 import axios from 'axios';
-import API_BASE from '../config';
+import API_BASE from '../../config';
 import styles from '../Login/Login.module.css';
 
 const Register = () => {

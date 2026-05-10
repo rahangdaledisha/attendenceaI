@@ -4,7 +4,7 @@ import axios from 'axios';
 import API_BASE from '../../config';
 import styles from './Login.module.css';
 
-const Login = () => {
+const Login = ({ onLogin }: { onLogin?: (token: string) => void }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -26,7 +26,8 @@ const Login = () => {
       localStorage.setItem('token', response.data.access_token);
       localStorage.setItem('role', response.data.role);
       localStorage.setItem('email', email);
-      
+
+      onLogin?.(response.data.access_token);
       navigate('/dashboard');
     } catch (err: any) {
       // Handle FastAPI validation error (422) which returns an array of objects

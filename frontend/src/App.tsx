@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Login from './pages/Login/Login';
 import Register from './pages/Register/Register';
@@ -10,14 +11,19 @@ import DashboardLayout from './layouts/DashboardLayout';
 import './App.css';
 
 function App() {
-  const isAuthenticated = !!localStorage.getItem('token');
+  const [token, setToken] = useState(localStorage.getItem('token'));
+  const isAuthenticated = !!token;
   const userRole = localStorage.getItem('role');
+
+  const handleLogin = (newToken: string) => {
+    setToken(newToken);
+  };
 
   return (
     <Router>
       <Routes>
         {/* Public Routes */}
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<Login onLogin={handleLogin} />} />
         <Route path="/register" element={<Register />} />
         
         {/* Protected Dashboard Routes */}
